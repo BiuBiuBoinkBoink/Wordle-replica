@@ -114,6 +114,32 @@ function checkGuess () {
 
     if (!WORDS.includes(guessString)) {
         alert("Word not in the list")
+        return 
+
+
+    }
+
+    for(let i=0; i < 5; i++) {
+        let letterColor = ''
+        let box = row.children[i]
+        let letter = currentGuess[i]
+
+        let letterPosition = rightGuess.indexOf(currentGuess[i])
+
+        if (letterPosition === -1) {
+            letterColor = 'grey'
+        } else {
+            if (currentGuess[i] === rightGuess[i] ) {
+                letterColor = 'green'
+
+
+            }else { 
+                letterColor = 'yellow'
+            }
+        
+
+            rightGuess[letterPosition] = '#'
+        }
 
 
     }
